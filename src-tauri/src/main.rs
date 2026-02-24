@@ -35,6 +35,16 @@ use tokio::runtime::Handle;
 
 #[tokio::main]
 async fn main() -> Result<()> {
+    #[cfg(target_os = "linux")]
+    unsafe {
+        // WebKitGTK has rendering issues on some Wayland compositors.
+        // DMABUF renderer causes protocol errors; XWayland is more stable.
+        std::env::set_var("WEBKIT_DISABLE_DMABUF_RENDERER", "1");
+        if std::env::var("WAYLAND_DISPLAY").is_ok() && std::env::var("GDK_BACKEND").is_err() {
+            std::env::set_var("GDK_BACKEND", "x11");
+        }
+    }
+
     let _ = app::logger::init()?;
     app::panic::set_hook_with_logger();
 
