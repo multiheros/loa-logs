@@ -3,6 +3,7 @@ use error::*;
 use log::*;
 use tauri::ipc::Invoke;
 use tauri::{AppHandle, Emitter, Manager, State, command, generate_handler};
+#[cfg(target_os = "windows")]
 use window_vibrancy::{apply_blur, clear_blur};
 
 use crate::app::autostart::{AutoLaunch, AutoLaunchManager};
@@ -306,6 +307,7 @@ pub fn optimize_database(repository: State<Repository>) -> Result<()> {
 
 #[command]
 pub fn disable_blur(app_handle: AppHandle) -> Result<()> {
+    #[cfg(target_os = "windows")]
     if let Some(meter_window) = app_handle.get_meter_window() {
         clear_blur(&*meter_window)?;
     }
@@ -315,6 +317,7 @@ pub fn disable_blur(app_handle: AppHandle) -> Result<()> {
 
 #[command]
 pub fn enable_blur(app_handle: AppHandle) -> Result<()> {
+    #[cfg(target_os = "windows")]
     if let Some(meter_window) = app_handle.get_meter_window() {
         apply_blur(&*meter_window, Some(DEFAULT_BLUR))?;
     }

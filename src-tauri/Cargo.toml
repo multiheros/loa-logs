@@ -36,7 +36,7 @@ flexi_logger = { version = "0.31.7", default-features = false }
 reqwest = { version = "0.13.1", features = ["json", "gzip"] }
 uuid = { version = "1.17.0", features = ["v4"] }
 moka = { version = "0.12.7", features = ["sync"] }
-rfd = { version = "0.17.2", features = ["common-controls-v6"] }
+rfd = "0.17.2"
 rsntp = { version = "4.0.0", default-features = false, features = ["chrono"] }
 flate2 = "1.0.30"
 sysinfo = "0.37.2"
@@ -45,7 +45,7 @@ strum = "0.27.2"
 strum_macros = "0.27.2"
 semver = "1.0.27"
 dirs = "6.0.0"
-meter-core = { git = "https://github.com/snoww/meter-core-rs", optional = true }
+# meter-core = { git = "https://github.com/snoww/meter-core-rs", optional = true }
 sha2 = "0.10.9"
 
 
@@ -70,13 +70,13 @@ auto-launch = "0.5.0"
 [features]
 # by default Tauri runs in production mode
 # when `tauri dev` runs it is executed with `cargo run --no-default-features` if `devPath` is an URL
-default = ["custom-protocol", "meter-core"]
+default = ["custom-protocol"]
 # this feature is used for production builds where `devPath` points to the filesystem
 # DO NOT remove this
 custom-protocol = ["tauri/custom-protocol"]
 # If this feature is set, it will require meter-core and allow for live logs. Otherwise, only
 # older logs will be shown.
-meter-core = ["dep:meter-core"]
+# meter-core = ["dep:meter-core"]
 
 [profile.release]
 panic = "abort" # Strip expensive panic clean-up logic

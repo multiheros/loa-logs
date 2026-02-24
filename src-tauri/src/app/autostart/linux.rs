@@ -1,3 +1,4 @@
+use anyhow::Result;
 use auto_launch::{AutoLaunch, AutoLaunchBuilder};
 use std::path::Path;
 
@@ -5,9 +6,10 @@ pub struct AutoLaunchManager(AutoLaunch);
 
 impl AutoLaunchManager {
     pub fn new(app_name: &str, app_path: &Path) -> Self {
+        let path_str = app_path.display().to_string();
         let auto = AutoLaunchBuilder::new()
             .set_app_name(app_name)
-            .set_app_path(app_path.display().to_string())
+            .set_app_path(&path_str)
             .build()
             .unwrap();
         Self(auto)

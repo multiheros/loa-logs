@@ -21,7 +21,7 @@ pub struct AppContext {
 impl AppContext {
     pub fn new(version: String) -> Result<Self> {
         #[cfg(target_os = "linux")]
-        let assets_path = dirs::app_data_dir();
+        let assets_path = dirs::data_dir().expect("could not resolve XDG data directory");
 
         let app_path = std::env::current_exe()?;
         let current_dir = app_path.parent().unwrap().to_path_buf();

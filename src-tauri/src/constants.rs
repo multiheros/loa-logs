@@ -2,6 +2,7 @@
 
 use tauri::{LogicalPosition, LogicalSize, Position, Size};
 use tauri_plugin_window_state::StateFlags;
+#[cfg(target_os = "windows")]
 use window_vibrancy::Color;
 
 pub const WINDOW_MS: i64 = 5_000;
@@ -18,6 +19,7 @@ pub const REGION_PATH: &str = "current_region";
 pub const STEAM_GAME_URL: &str = "steam://rungameid/1599340";
 pub const GAME_EXE_NAME: &str = "LOSTARK.exe";
 pub const TASK_NAME: &str = "LOA_Logs_Auto_Start";
+#[cfg(target_os = "windows")]
 pub const DEFAULT_BLUR: Color = (10, 10, 10, 50);
 pub const DEFAULT_PORT: u16 = 6040;
 pub const WINDOW_POSITION: Position = Position::Logical(LogicalPosition { x: 100.0, y: 100.0 });
